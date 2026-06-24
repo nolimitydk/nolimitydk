@@ -323,7 +323,7 @@ button{font-family:inherit;letter-spacing:inherit;cursor:pointer;border:none;bac
     <section class="panel" id="panel-music">
       <div class="sec-head">
         <h2>Tracks</h2>
-        <p>Today's top songs · click <b style="font-weight:600">Listen</b> to play on YouTube</p>
+        <p>Hit ▶ for a 30-sec preview · <b style="font-weight:600">Listen ↗</b> for the full song</p>
       </div>
       <div class="tracklist" id="tracklist"></div>
 
@@ -419,17 +419,17 @@ const GALLERY = [
   {title:"The Great Wave off Kanagawa", sub:"Katsushika Hokusai · 1831",  gen:"gen5", img:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/1920px-Great_Wave_off_Kanagawa2.jpg"},
   {title:"The Child's Bath",            sub:"Mary Cassatt · 1893",        gen:"gen6", img:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg/1920px-Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg"},
 ];
-/* Top songs right now (June 2026 charts). Audio is copyrighted so each row links out
-   to YouTube; the built-in player still works for your own files in /music. */
+/* Top songs right now — each ▶ plays the official 30-sec preview (Apple/iTunes);
+   "Listen ↗" opens the full song on YouTube. Your own files in /music still work too. */
 const TRACKS = [
-  {title:"Hate That I Made You Love Me", artist:"Ariana Grande", genre:"Pop", dur:"3:12", src:"", link:"https://www.youtube.com/results?search_query=Ariana+Grande+Hate+That+I+Made+You+Love+Me"},
-  {title:"I Knew It, I Knew You", artist:"Taylor Swift", genre:"Pop", dur:"3:29", src:"", link:"https://www.youtube.com/results?search_query=Taylor+Swift+I+Knew+It+I+Knew+You"},
-  {title:"Janice STFU", artist:"Drake", genre:"Hip-Hop", dur:"3:04", src:"", link:"https://www.youtube.com/results?search_query=Drake+Janice+STFU"},
-  {title:"OK", artist:"Kanye West & Don Toliver", genre:"Hip-Hop", dur:"2:51", src:"", link:"https://www.youtube.com/results?search_query=Kanye+West+Don+Toliver+OK"},
-  {title:"Raindance", artist:"Dave & Tems", genre:"R&B", dur:"3:46", src:"", link:"https://www.youtube.com/results?search_query=Dave+Tems+Raindance"},
-  {title:"Dilemma", artist:"Central Cee", genre:"Drill", dur:"2:38", src:"", link:"https://www.youtube.com/results?search_query=Central+Cee+Dilemma"},
-  {title:"Trinity (Father, Son and Holy Spirit)", artist:"Joel Ross", genre:"Jazz", dur:"6:20", src:"", link:"https://www.youtube.com/results?search_query=Joel+Ross+Trinity+Father+Son+Holy+Spirit"},
-  {title:"A Fool Can See", artist:'Jonathon "Boogie" Long', genre:"Blues", dur:"4:33", src:"", link:"https://www.youtube.com/results?search_query=Jonathon+Boogie+Long+A+Fool+Can+See"},
+  {title:"Hate That I Made You Love Me", artist:"Ariana Grande", genre:"Pop", dur:"3:12", src:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/57/8e/f6578efd-9a28-bbba-bae7-1a96db1f2d73/mzaf_15958085704874828743.plus.aac.p.m4a", link:"https://www.youtube.com/results?search_query=Ariana+Grande+Hate+That+I+Made+You+Love+Me"},
+  {title:"I Knew It, I Knew You", artist:"Taylor Swift", genre:"Pop", dur:"3:29", src:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/76/42/737642e6-c478-bed7-f11f-efee96072450/mzaf_5163950318414409594.plus.aac.p.m4a", link:"https://www.youtube.com/results?search_query=Taylor+Swift+I+Knew+It+I+Knew+You"},
+  {title:"Janice STFU", artist:"Drake", genre:"Hip-Hop", dur:"3:04", src:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/d7/d1/c6d7d1ec-84e6-ef8a-e02a-70d0ebb556be/mzaf_12941739828801829931.plus.aac.p.m4a", link:"https://www.youtube.com/results?search_query=Drake+Janice+STFU"},
+  {title:"Lose My Mind (feat. Doja Cat)", artist:"Don Toliver", genre:"Hip-Hop", dur:"3:07", src:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/8a/52/dc8a52e0-2c48-6ee0-c8f0-7b7188924f83/mzaf_10698934003919409505.plus.aac.p.m4a", link:"https://www.youtube.com/results?search_query=Don+Toliver+Lose+My+Mind+Doja+Cat"},
+  {title:"Raindance", artist:"Dave & Tems", genre:"R&B", dur:"3:46", src:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/f4/71/d6f47137-43b6-8dce-4b2c-0827045c68ae/mzaf_15227156188895023873.plus.aac.p.m4a", link:"https://www.youtube.com/results?search_query=Dave+Tems+Raindance"},
+  {title:"BAND4BAND", artist:"Central Cee & Lil Baby", genre:"Drill", dur:"2:22", src:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/2f/eb/222feb54-6ec8-5e23-2d51-68c78755a2ec/mzaf_2820105754372510102.plus.aac.p.m4a", link:"https://www.youtube.com/results?search_query=Central+Cee+Lil+Baby+BAND4BAND"},
+  {title:"Trinity (Father, Son and Holy Spirit)", artist:"Joel Ross", genre:"Jazz", dur:"6:20", src:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/45/d8/7845d873-228d-8608-de38-32026f7fb882/mzaf_4875289761915987931.plus.aac.p.m4a", link:"https://www.youtube.com/results?search_query=Joel+Ross+Trinity+Father+Son+Holy+Spirit"},
+  {title:"A Fool Can See", artist:'Jonathon "Boogie" Long', genre:"Blues", dur:"4:33", src:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/d5/8d/50d58d39-cac5-7559-e296-9a9a89460ae0/mzaf_3570823198292314145.plus.aac.p.m4a", link:"https://www.youtube.com/results?search_query=Jonathon+Boogie+Long+A+Fool+Can+See"},
 ];
 
 /* ---------- tab + nav switching ---------- */
