@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- ▼ EDIT 1/4: page title -->
+<title>AFTERHOURS — Art & Sound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --desktop-beige:#e1d7c2; --browser-white:#fff; --cream-paper:#fdfdf8;
+  --linen:#eeefe9; --fog-khaki:#e5e7e0; --ash-border:#d2d3cc; --sage:#bfc1b7;
+  --lichen:#b3b3af; --moss:#9ea096; --olive:#65675e; --dark-olive:#4d4f46;
+  --bark:#23251d; --ink:#111827; --jet:#000;
+  --amber:#f1a82c; --saffron-border:#b17816; --saffron-deep:#eb9d2a; --amber-shadow:#cd8407;
+  --cobalt:#2f80fa; --ember:#f54e00; --fern:#6aa84f;
+  --shadow-xl:rgba(0,0,0,.25) 0px 25px 50px -12px;
+  --font:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:'Source Code Pro',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font); letter-spacing:-.025em; color:var(--dark-olive);
+  background:var(--desktop-beige);
+  background-image:radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.18), transparent 60%),
+    radial-gradient(120% 120% at 50% 100%, rgba(0,0,0,.06), transparent 55%);
+  min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit;letter-spacing:inherit;cursor:pointer;border:none;background:none}
+
+/* ---------- top nav ---------- */
+.topnav{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  height:56px;padding:0 24px;max-width:1320px;margin:0 auto;
+}
+.wordmark{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:var(--ink)}
+.wordmark .dot{width:18px;height:18px;border-radius:4px;
+  background:linear-gradient(135deg,#0143cb,#2b6ff4 30%,#d23401 55%,#ff6500 75%,#fba000);
+  box-shadow:0 0 0 1px rgba(0,0,0,.15) inset}
+.topnav nav{display:flex;align-items:center;gap:22px}
+.topnav nav a{font-size:14px;font-weight:500;color:var(--ink)}
+.topnav nav a:hover{color:var(--cobalt)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:4px;padding:8px 16px;
+  font-size:14px;font-weight:500;line-height:1;transition:.12s ease}
+.btn-amber{background:var(--amber);color:#111}
+.btn-amber:hover{background:var(--saffron-deep)}
+.btn-amber:active{background:var(--amber-shadow)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--dark-olive)}
+.btn-ghost:hover{background:rgba(0,0,0,.04)}
+.topnav .btn{padding:9px 14px}
+@media(max-width:720px){.topnav nav{display:none}}
+
+/* ---------- desktop layout: rails + browser ---------- */
+.scene{display:grid;grid-template-columns:84px minmax(0,1200px) 84px;gap:16px;
+  justify-content:center;align-items:start;padding:8px 24px 64px;max-width:1404px;margin:0 auto}
+.rail{display:flex;flex-direction:column;gap:18px;padding-top:24px;position:sticky;top:16px}
+.fileicon{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--dark-olive);
+  background:none;width:100%;padding:6px 0;border-radius:4px}
+.fileicon:hover{background:rgba(255,255,255,.4)}
+.fileicon svg{width:34px;height:34px}
+.fileicon span{font-size:12px;font-weight:400}
+.fileicon.active span{color:var(--ink);font-weight:600}
+@media(max-width:1023px){.rail{display:none}.scene{grid-template-columns:minmax(0,1200px);padding:8px 16px 48px}}
+
+/* ---------- browser window ---------- */
+.browser{background:var(--browser-white);border-radius:8px;box-shadow:var(--shadow-xl);overflow:hidden}
+.titlebar{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--ash-border);
+  background:var(--linen)}
+.lights{display:flex;gap:7px}
+.lights i{width:12px;height:12px;border-radius:9999px;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.urlbar{flex:1;display:flex;align-items:center;gap:8px;background:var(--browser-white);
+  border:1px solid var(--ash-border);border-radius:4px;padding:5px 10px;font-size:13px;color:var(--olive);
+  max-width:360px;margin:0 auto}
+.urlbar svg{width:13px;height:13px;flex:none}
+.toolbar{display:flex;align-items:center;gap:6px;padding:7px 14px;border-bottom:1px solid var(--ash-border);
+  color:var(--moss);font-size:13px}
+.toolbar .tdot{width:22px;height:22px;border-radius:4px;display:grid;place-items:center}
+.toolbar .tdot:hover{background:var(--fog-khaki)}
+.toolbar .sep{width:1px;height:16px;background:var(--ash-border);margin:0 4px}
+.toolbar .spacer{flex:1}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:48px 40px 40px}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:9999px;padding:3px 11px;
+  font-size:12px;font-weight:500;background:var(--linen);color:var(--dark-olive);margin-bottom:18px}
+.pill .blip{width:7px;height:7px;border-radius:9999px;background:var(--fern)}
+.hero h1{font-size:36px;line-height:1.25;font-weight:600;color:var(--ink);margin-bottom:14px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cobalt),var(--ember) 60%,var(--amber));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:16px;line-height:1.5;color:var(--dark-olive);max-width:46ch;margin-bottom:24px}
+.hero .actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-art{aspect-ratio:1/1;display:grid;place-items:center}
+.hero-art svg{width:100%;height:auto;max-width:340px;image-rendering:pixelated}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:32px 22px}.hero h1{font-size:30px}.hero-art{order:-1;max-width:240px;margin:0 auto}}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:24px;padding:0 40px;border-bottom:1px solid var(--ash-border);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;padding:14px 0;font-size:15px;font-weight:500;color:var(--olive);white-space:nowrap}
+.tab.active{color:var(--ink)}
+.tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cobalt)}
+@media(max-width:760px){.tabs{padding:0 22px;gap:20px}}
+
+.panel{display:none;padding:32px 40px 44px;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.panel{padding:26px 22px 36px}}
+
+.sec-head{border-left:2px solid var(--cobalt);padding:4px 0 4px 18px;margin-bottom:24px}
+.sec-head h2{font-size:24px;font-weight:600;color:var(--ink);line-height:1.33}
+.sec-head p{font-size:15px;color:var(--dark-olive);margin-top:4px}
+
+/* ---------- gallery ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.art{cursor:pointer;border-radius:4px;overflow:hidden;background:var(--cream-paper);border:1px solid var(--ash-border)}
+.art .frame{position:relative;aspect-ratio:4/5;overflow:hidden}
+.art .frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.art .frame .gen{position:absolute;inset:0}
+.art:hover .frame .gen,.art:hover .frame img{transform:scale(1.04)}
+.art .frame .gen,.art .frame img{transition:transform .4s ease}
+.art .meta{padding:11px 13px}
+.art .meta b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.art .meta span{font-size:12px;color:var(--olive)}
+/* generative artworks (shown until you drop a real image in /art) */
+.gen1{background:conic-gradient(from 210deg at 50% 50%,#2f80fa,#6aa84f,#f1a82c,#f54e00,#2f80fa)}
+.gen2{background:radial-gradient(circle at 30% 30%,#f1a82c 0 12%,transparent 13%),radial-gradient(circle at 70% 60%,#f54e00 0 10%,transparent 11%),radial-gradient(circle at 50% 80%,#6aa84f 0 14%,transparent 15%),#23251d}
+.gen3{background:repeating-linear-gradient(45deg,#f54e00 0 16px,#b17816 16px 32px,#f1a82c 32px 48px)}
+.gen4{background:radial-gradient(40% 60% at 30% 30%,#2f80fa,transparent),radial-gradient(50% 50% at 75% 70%,#6aa84f,transparent),radial-gradient(60% 60% at 60% 20%,#f1a82c,transparent),#eeefe9}
+.gen5{background:linear-gradient(#23251d,#23251d),linear-gradient(90deg,transparent 23px,rgba(241,168,44,.5) 24px),linear-gradient(transparent 23px,rgba(47,128,250,.5) 24px);background-size:cover,24px 24px,24px 24px}
+.gen6{background:linear-gradient(135deg,#f54e00,#2f80fa)}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(35,37,29,.82);display:none;place-items:center;z-index:50;padding:24px}
+.lightbox.open{display:grid}
+.lightbox .lb-card{background:var(--browser-white);border-radius:8px;max-width:560px;width:100%;overflow:hidden;box-shadow:var(--shadow-xl)}
+.lightbox .lb-frame{aspect-ratio:1/1;position:relative}
+.lightbox .lb-frame .gen,.lightbox .lb-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lightbox .lb-meta{padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.lightbox .lb-meta b{font-size:18px;color:var(--ink);font-weight:600}
+.lightbox .lb-meta span{font-size:13px;color:var(--olive)}
+.lb-close{position:fixed;top:20px;right:24px;color:#fff;font-size:24px;background:rgba(0,0,0,.3);
+  width:40px;height:40px;border-radius:9999px}
+
+/* ---------- music ---------- */
+.tracklist{border:1px solid var(--ash-border);border-radius:4px;overflow:hidden}
+.track{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:14px;
+  padding:13px 16px;border-bottom:1px solid var(--ash-border);cursor:pointer;transition:background .12s}
+.track:last-child{border-bottom:none}
+.track:hover{background:var(--cream-paper)}
+.track.playing{background:#fbf4e6}
+.track .play{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;
+  background:var(--amber);color:#111;flex:none}
+.track.playing .play{background:var(--cobalt);color:#fff}
+.track .play svg{width:15px;height:15px}
+.track .info b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.track .info span{font-size:12px;color:var(--olive)}
+.track .right{display:flex;align-items:center;gap:14px}
+.eq{display:none;align-items:flex-end;gap:2px;height:16px}
+.track.playing .eq{display:flex}
+.eq i{width:3px;background:var(--cobalt);border-radius:1px;animation:bounce .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes bounce{0%,100%{height:4px}50%{height:16px}}
+.track .dur{font-size:13px;color:var(--olive);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.track .go{font-size:12px;font-weight:500;color:var(--cobalt);white-space:nowrap}
+.track .go:hover{text-decoration:underline}
+
+/* now playing bar */
+.nowbar{margin-top:22px;border:1px solid var(--ash-border);border-radius:4px;background:var(--cream-paper);
+  padding:14px 16px;display:flex;align-items:center;gap:16px}
+.nowbar .npinfo{min-width:0;flex:1}
+.nowbar .npinfo b{display:block;font-size:14px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowbar .npinfo span{font-size:12px;color:var(--olive)}
+.nowbar .npplay{width:40px;height:40px;border-radius:9999px;background:var(--amber);color:#111;display:grid;place-items:center;flex:none}
+.nowbar .npplay svg{width:16px;height:16px}
+.progwrap{flex:2;display:flex;align-items:center;gap:10px;min-width:140px}
+.progwrap .t{font-size:12px;color:var(--olive);font-variant-numeric:tabular-nums;min-width:34px}
+.progbar{flex:1;height:6px;background:var(--fog-khaki);border-radius:9999px;cursor:pointer;position:relative}
+.progbar .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cobalt);border-radius:9999px}
+@media(max-width:680px){.nowbar{flex-wrap:wrap}.progwrap{order:3;flex-basis:100%}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:start}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.about p{font-size:16px;line-height:1.6;color:var(--dark-olive);margin-bottom:14px}
+.codeblock{font-family:var(--mono);font-size:14px;color:var(--bark);background:var(--cream-paper);
+  border:1px solid var(--ash-border);border-radius:4px;padding:14px 16px;line-height:1.7;white-space:pre-wrap}
+.codeblock .k{color:var(--cobalt)}.codeblock .v{color:var(--ember)}
+.links{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:var(--ink)}
+.links a:hover{color:var(--cobalt)}
+.links a svg{width:18px;height:18px;color:var(--cobalt)}
+
+/* ---------- footer ---------- */
+.foot{max-width:1320px;margin:0 auto;padding:8px 28px 40px;display:flex;justify-content:space-between;
+  align-items:center;gap:16px;color:var(--olive);font-size:13px;flex-wrap:wrap}
+.foot .yard{display:flex;gap:6px;align-items:flex-end}
+.foot .yard span{display:block;border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<header class="topnav">
+  <!-- ▼ EDIT 2/4: brand/wordmark -->
+  <a class="wordmark" href="#"><span class="dot"></span>AFTERHOURS</a>
+  <nav>
+    <a href="#" data-go="gallery">Gallery</a>
+    <a href="#" data-go="music">Music</a>
+    <a href="#" data-go="about">About</a>
+  </nav>
+  <a class="btn btn-amber" href="#" data-go="about">Get in touch</a>
+</header>
+
+<!-- ============ DESKTOP SCENE ============ -->
+<div class="scene">
+
+  <!-- left rail -->
+  <aside class="rail" aria-label="shortcuts">
+    <button class="fileicon active" data-go="gallery">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="26" height="20" rx="1" fill="#f1a82c" stroke="#000" stroke-width="2"/><circle cx="11" cy="13" r="2.4" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M5 24l7-7 5 4 4-3 6 6" stroke="#000" stroke-width="2" fill="#6aa84f"/></svg>
+      <span>gallery</span>
+    </button>
+    <button class="fileicon" data-go="music">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="1" fill="#2f80fa" stroke="#000" stroke-width="2"/><circle cx="13" cy="21" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M16 21V10l7-2v9" stroke="#000" stroke-width="2"/><circle cx="20" cy="17" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+      <span>music</span>
+    </button>
+    <button class="fileicon" data-go="about">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="1" fill="#fdfdf8" stroke="#000" stroke-width="2"/><circle cx="16" cy="13" r="4" fill="#f54e00" stroke="#000" stroke-width="1.6"/><path d="M9 25c1.5-4 4-5 7-5s5.5 1 7 5" stroke="#000" stroke-width="2" fill="#6aa84f"/></svg>
+      <span>about</span>
+    </button>
+  </aside>
+
+  <!-- browser window -->
+  <main class="browser">
+    <div class="titlebar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="urlbar">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 1a4 4 0 0 0-4 4v2H3v8h10V7h-1V5a4 4 0 0 0-4-4Zm-2 6V5a2 2 0 1 1 4 0v2H6Z" fill="#9ea096"/></svg>
+        portfolio.mdx
+      </div>
+    </div>
+    <div class="toolbar">
+      <span class="tdot">B</span><span class="tdot"><i style="font-style:italic">i</i></span>
+      <span class="sep"></span>
+      <span class="tdot">¶</span><span class="tdot">“”</span>
+      <span class="spacer"></span>
+      <span style="font-size:12px">edited just now</span>
+    </div>
+
+    <!-- hero -->
+    <section class="hero">
+      <div>
+        <span class="pill"><span class="blip"></span>Portfolio · est. 1989</span>
+        <!-- ▼ EDIT 3/4: your name + tagline -->
+        <h1>Art &amp; sound from <em>AFTERHOURS</em></h1>
+        <p>A small studio making paintings, prints, and music after dark. Browse the gallery, queue up a track, and stay a while.</p>
+        <div class="actions">
+          <button class="btn btn-amber" data-go="gallery">View gallery</button>
+          <button class="btn btn-ghost" data-go="music">▶ Listen</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <!-- pixel-art workstation: easel + monitor + cassette -->
+        <svg viewBox="0 0 160 160" shape-rendering="crispEdges">
+          <rect width="160" height="160" fill="none"/>
+          <!-- floating notes -->
+          <g fill="#2f80fa"><rect x="120" y="20" width="6" height="6"/><rect x="126" y="14" width="6" height="6"/><rect x="126" y="20" width="6" height="18"/><rect x="120" y="32" width="6" height="6"/></g>
+          <g fill="#f54e00"><rect x="20" y="30" width="5" height="5"/><rect x="25" y="25" width="5" height="5"/><rect x="25" y="30" width="5" height="14"/><rect x="20" y="39" width="5" height="5"/></g>
+          <!-- monitor -->
+          <rect x="34" y="44" width="60" height="46" fill="#000"/>
+          <rect x="38" y="48" width="52" height="38" fill="#fdfdf8"/>
+          <rect x="42" y="52" width="20" height="14" fill="#f1a82c"/>
+          <rect x="62" y="52" width="24" height="14" fill="#2f80fa"/>
+          <rect x="42" y="66" width="44" height="8" fill="#6aa84f"/>
+          <rect x="42" y="74" width="28" height="8" fill="#f54e00"/>
+          <rect x="70" y="74" width="16" height="8" fill="#b17816"/>
+          <rect x="58" y="90" width="12" height="6" fill="#000"/>
+          <rect x="46" y="96" width="36" height="6" fill="#000"/>
+          <!-- cassette -->
+          <rect x="100" y="92" width="44" height="30" fill="#f1a82c" stroke="#000" stroke-width="2"/>
+          <rect x="106" y="98" width="32" height="12" fill="#fdfdf8" stroke="#000" stroke-width="1.5"/>
+          <circle cx="114" cy="104" r="2.5" fill="#000"/><circle cx="130" cy="104" r="2.5" fill="#000"/>
+          <rect x="104" y="114" width="36" height="4" fill="#f54e00"/>
+          <!-- desk -->
+          <rect x="16" y="120" width="128" height="8" fill="#23251d"/>
+          <rect x="24" y="128" width="8" height="18" fill="#23251d"/>
+          <rect x="128" y="128" width="8" height="18" fill="#23251d"/>
+          <!-- paint palette -->
+          <rect x="20" y="104" width="26" height="16" rx="2" fill="#eeefe9" stroke="#000" stroke-width="2"/>
+          <rect x="24" y="108" width="5" height="5" fill="#f54e00"/><rect x="31" y="108" width="5" height="5" fill="#2f80fa"/><rect x="38" y="108" width="5" height="5" fill="#6aa84f"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="gallery">Gallery</button>
+      <button class="tab" data-tab="music">Music</button>
+      <button class="tab" data-tab="about">About</button>
+    </nav>
+
+    <!-- GALLERY -->
+    <section class="panel active" id="panel-gallery">
+      <div class="sec-head">
+        <h2>Masterpieces</h2>
+        <p>Public-domain works · click any piece to enlarge</p>
+      </div>
+      <div class="grid" id="gallery-grid">
+        <!-- Drop real images into /art as 1.jpg … 6.jpg and they replace the swatches automatically -->
+        <!-- title | medium·year | gen-class | filename are set in the GALLERY array in JS -->
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section class="panel" id="panel-music">
+      <div class="sec-head">
+        <h2>Tracks</h2>
+        <p>Today's top songs · click <b style="font-weight:600">Listen</b> to play on YouTube</p>
+      </div>
+      <div class="tracklist" id="tracklist"></div>
+
+      <div class="nowbar">
+        <button class="npplay" id="npplay" aria-label="play/pause">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 3l9 5-9 5z"/></svg>
+        </button>
+        <div class="npinfo">
+          <b id="np-title">Nothing playing</b>
+          <span id="np-artist">select a track</span>
+        </div>
+        <div class="progwrap">
+          <span class="t" id="np-cur">0:00</span>
+          <div class="progbar" id="progbar"><div class="fill" id="progfill"></div></div>
+          <span class="t" id="np-dur">0:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="panel" id="panel-about">
+      <div class="sec-head"><h2>About the studio</h2></div>
+      <div class="about">
+        <div>
+          <!-- ▼ EDIT 4/4: your bio -->
+          <p>AFTERHOURS is a one-person studio working across painting, print, and electronic music. Days are for color; nights are for sound. Everything here is made by hand, then digitized on a very old computer.</p>
+          <p>Available for commissions, cover art, soundtracks, and the occasional collaboration. If something here resonates, say hello.</p>
+          <div class="links">
+            <a href="mailto:hello@example.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@example.com</a>
+            <a href="#" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@afterhours</a>
+            <a href="#" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>Bandcamp</a>
+          </div>
+        </div>
+        <div class="codeblock"><span class="k">studio</span>: AFTERHOURS
+<span class="k">since</span>: <span class="v">1989</span>
+<span class="k">medium</span>: paint, ink, synths
+<span class="k">tools</span>: [brush, riso, MPC]
+<span class="k">status</span>: <span class="v">open for work</span>
+<span class="k">coffee</span>: <span class="v">true</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- right rail -->
+  <aside class="rail" aria-label="links">
+    <button class="fileicon" onclick="location.href='mailto:hello@example.com'">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="7" width="24" height="18" rx="1" fill="#fdfdf8" stroke="#000" stroke-width="2"/><path d="M5 9l11 8 11-8" stroke="#000" stroke-width="2" fill="none"/></svg>
+      <span>contact</span>
+    </button>
+    <button class="fileicon" data-go="music">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="5" y="6" width="22" height="20" rx="1" fill="#f1a82c" stroke="#000" stroke-width="2"/><rect x="9" y="10" width="14" height="6" fill="#fff" stroke="#000" stroke-width="1.4"/><circle cx="12" cy="13" r="1.6" fill="#000"/><circle cx="20" cy="13" r="1.6" fill="#000"/><rect x="9" y="20" width="14" height="3" fill="#f54e00"/></svg>
+      <span>demo.mov</span>
+    </button>
+    <button class="fileicon" onclick="alert('Add a resume.pdf link here.')">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="4" width="18" height="24" rx="1" fill="#fdfdf8" stroke="#000" stroke-width="2"/><rect x="11" y="9" width="10" height="2" fill="#65675e"/><rect x="11" y="14" width="10" height="2" fill="#65675e"/><rect x="11" y="19" width="7" height="2" fill="#65675e"/></svg>
+      <span>resume</span>
+    </button>
+    <button class="fileicon" onclick="alert('🗑 Just for show.')">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M8 10h16l-2 18H10L8 10Z" fill="#bfc1b7" stroke="#000" stroke-width="2"/><rect x="12" y="6" width="8" height="4" fill="#65675e" stroke="#000" stroke-width="1.5"/></svg>
+      <span>trash</span>
+    </button>
+  </aside>
+</div>
+
+<footer class="foot">
+  <span>© <span id="yr"></span> AFTERHOURS — made after hours.</span>
+  <div class="yard" aria-hidden="true">
+    <span style="width:10px;height:18px;background:#6aa84f"></span>
+    <span style="width:14px;height:12px;background:#6aa84f"></span>
+    <span style="width:8px;height:22px;background:#65675e"></span>
+    <span style="width:16px;height:10px;background:#f1a82c"></span>
+    <span style="width:10px;height:16px;background:#6aa84f"></span>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">×</button>
+  <div class="lb-card">
+    <div class="lb-frame" id="lb-frame"></div>
+    <div class="lb-meta"><b id="lb-title"></b><span id="lb-sub"></span></div>
+  </div>
+</div>
+
+<script>
+/* ---------- data: edit these two arrays ---------- */
+/* Real public-domain masterpieces (Wikimedia Commons). Swap any img for your own /art file. */
+const GALLERY = [
+  {title:"The Bedroom",                 sub:"Vincent van Gogh · 1889",    gen:"gen1", img:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Vincent_van_Gogh_-_Van_Gogh%27s_Bedroom_in_Arles_-_Google_Art_Project.jpg/1920px-Vincent_van_Gogh_-_Van_Gogh%27s_Bedroom_in_Arles_-_Google_Art_Project.jpg"},
+  {title:"A Sunday on La Grande Jatte",  sub:"Georges Seurat · 1884–86",   gen:"gen2", img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg/1920px-Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg"},
+  {title:"Water Lily Pond",             sub:"Claude Monet · 1900",        gen:"gen3", img:"https://upload.wikimedia.org/wikipedia/commons/e/ee/Water-Lily_Pond_1900_Claude_Monet_Boston_MFA.jpg"},
+  {title:"Paris Street; Rainy Day",     sub:"Gustave Caillebotte · 1877", gen:"gen4", img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg/1920px-Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg"},
+  {title:"The Great Wave off Kanagawa", sub:"Katsushika Hokusai · 1831",  gen:"gen5", img:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/1920px-Great_Wave_off_Kanagawa2.jpg"},
+  {title:"The Child's Bath",            sub:"Mary Cassatt · 1893",        gen:"gen6", img:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg/1920px-Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg"},
+];
+/* Top songs right now (June 2026 charts). Audio is copyrighted so each row links out
+   to YouTube; the built-in player still works for your own files in /music. */
+const TRACKS = [
+  {title:"Hate That I Made You Love Me", artist:"Ariana Grande", genre:"Pop", dur:"3:12", src:"", link:"https://www.youtube.com/results?search_query=Ariana+Grande+Hate+That+I+Made+You+Love+Me"},
+  {title:"I Knew It, I Knew You", artist:"Taylor Swift", genre:"Pop", dur:"3:29", src:"", link:"https://www.youtube.com/results?search_query=Taylor+Swift+I+Knew+It+I+Knew+You"},
+  {title:"Janice STFU", artist:"Drake", genre:"Hip-Hop", dur:"3:04", src:"", link:"https://www.youtube.com/results?search_query=Drake+Janice+STFU"},
+  {title:"OK", artist:"Kanye West & Don Toliver", genre:"Hip-Hop", dur:"2:51", src:"", link:"https://www.youtube.com/results?search_query=Kanye+West+Don+Toliver+OK"},
+  {title:"Raindance", artist:"Dave & Tems", genre:"R&B", dur:"3:46", src:"", link:"https://www.youtube.com/results?search_query=Dave+Tems+Raindance"},
+  {title:"Dilemma", artist:"Central Cee", genre:"Drill", dur:"2:38", src:"", link:"https://www.youtube.com/results?search_query=Central+Cee+Dilemma"},
+  {title:"Trinity (Father, Son and Holy Spirit)", artist:"Joel Ross", genre:"Jazz", dur:"6:20", src:"", link:"https://www.youtube.com/results?search_query=Joel+Ross+Trinity+Father+Son+Holy+Spirit"},
+  {title:"A Fool Can See", artist:'Jonathon "Boogie" Long', genre:"Blues", dur:"4:33", src:"", link:"https://www.youtube.com/results?search_query=Jonathon+Boogie+Long+A+Fool+Can+See"},
+];
+
+/* ---------- tab + nav switching ---------- */
+function showTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+  document.querySelectorAll('.rail .fileicon').forEach(f=>f.classList.toggle('active',f.dataset.go===name));
+  document.querySelector('.browser').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();showTab(el.dataset.go)}));
+
+/* ---------- gallery render + lightbox ---------- */
+const grid=document.getElementById('gallery-grid');
+GALLERY.forEach((a,i)=>{
+  const el=document.createElement('div');el.className='art';
+  el.innerHTML=`<div class="frame"><div class="gen ${a.gen}"></div>
+    <img src="${a.img}" alt="${a.title}" onerror="this.remove()"></div>
+    <div class="meta"><b>${a.title}</b><span>${a.sub}</span></div>`;
+  el.addEventListener('click',()=>openLightbox(i));
+  grid.appendChild(el);
+});
+function openLightbox(i){
+  const a=GALLERY[i];
+  document.getElementById('lb-frame').innerHTML=`<div class="gen ${a.gen}"></div><img src="${a.img}" onerror="this.remove()">`;
+  document.getElementById('lb-title').textContent=a.title;
+  document.getElementById('lb-sub').textContent=a.sub;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+
+/* ---------- music player ---------- */
+const tl=document.getElementById('tracklist');
+const audio=new Audio();
+let cur=-1, playing=false, simTimer=null, simT=0, simDur=0, usingReal=false;
+const $=id=>document.getElementById(id);
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const toSec=mmss=>{const[m,s]=mmss.split(':').map(Number);return m*60+s};
+
+TRACKS.forEach((t,i)=>{
+  const row=document.createElement('div');row.className='track';row.dataset.i=i;
+  row.innerHTML=`<button class="play" aria-label="play">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 3l9 5-9 5z"/></svg></button>
+    <div class="info"><b>${t.title}</b><span>${t.artist} · ${t.genre}</span></div>
+    <div class="right"><a class="go" href="${t.link}" target="_blank" rel="noopener">Listen ↗</a>
+      <div class="eq"><i></i><i></i><i></i><i></i></div>
+      <span class="dur">${t.dur}</span></div>`;
+  row.querySelector('.go').addEventListener('click',e=>e.stopPropagation());
+  row.addEventListener('click',()=>toggle(i));
+  tl.appendChild(row);
+});
+
+function setIcon(el,isPlay){el.innerHTML=isPlay
+  ?'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/></svg>'
+  :'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 3l9 5-9 5z"/></svg>';}
+
+function toggle(i){ if(i===cur){ playing?pause():resume(); } else { playTrack(i); } }
+
+function playTrack(i){
+  stopSim(); cur=i; const t=TRACKS[i];
+  $('np-title').textContent=t.title; $('np-artist').textContent=t.artist;
+  simDur=toSec(t.dur); simT=0; $('np-dur').textContent=t.dur;
+  document.querySelectorAll('.track').forEach(r=>r.classList.toggle('playing',+r.dataset.i===i));
+  document.querySelectorAll('.track .play').forEach((b,bi)=>setIcon(b,bi===i));
+  // try real audio; fall back to a simulated timeline if the file isn't there
+  usingReal=false; audio.src=t.src; audio.currentTime=0;
+  audio.play().then(()=>{usingReal=true;setPlaying(true)})
+    .catch(()=>{usingReal=false;setPlaying(true);startSim()});
+}
+function setPlaying(v){playing=v;setIcon($('npplay'),v);
+  document.querySelectorAll('.track .play').forEach((b,bi)=>setIcon(b,bi===cur&&v));}
+function resume(){ if(cur<0)return; if(usingReal)audio.play(); else startSim(); setPlaying(true);
+  document.querySelector(`.track[data-i="${cur}"]`)?.classList.add('playing'); }
+function pause(){ if(usingReal)audio.pause(); else stopSim(); setPlaying(false);
+  document.querySelector(`.track[data-i="${cur}"]`)?.classList.remove('playing');}
+function startSim(){stopSim();simTimer=setInterval(()=>{simT+=.1;if(simT>=simDur){next();return;}draw(simT,simDur);},100);}
+function stopSim(){if(simTimer){clearInterval(simTimer);simTimer=null;}}
+function next(){const n=(cur+1)%TRACKS.length;playTrack(n);}
+function draw(c,d){$('np-cur').textContent=fmt(c);$('progfill').style.width=(d?c/d*100:0)+'%';}
+
+audio.addEventListener('timeupdate',()=>{if(usingReal)draw(audio.currentTime,audio.duration||simDur);});
+audio.addEventListener('loadedmetadata',()=>{if(usingReal&&audio.duration)$('np-dur').textContent=fmt(audio.duration);});
+audio.addEventListener('ended',()=>{if(usingReal)next();});
+
+$('npplay').addEventListener('click',()=>{if(cur<0)playTrack(0);else toggle(cur);});
+$('progbar').addEventListener('click',e=>{
+  if(cur<0)return; const r=e.currentTarget.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+  if(usingReal&&audio.duration){audio.currentTime=p*audio.duration;}
+  else{simT=p*simDur;draw(simT,simDur);}
+});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
